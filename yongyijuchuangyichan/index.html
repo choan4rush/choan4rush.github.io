@@ -1,0 +1,1047 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>红果ai短剧_红果AI短剧创作平台_AI短剧生成工具与开放平台</title>
+<meta name="description" content="红果ai短剧是面向创作者与品牌的AI短剧创作平台，提供剧本生成、分镜设计、角色配音、一键成片与版权分发能力，助你高效产出竖屏短剧。">
+<meta name="keywords" content="红果ai短剧,红果AI短剧创作平台,AI短剧生成,短剧自动化制作,AI短剧工具,红果ai短剧开放平台">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#12363f">
+<link rel="canonical" href="https://www.hongguoai.cn/">
+<meta property="og:title" content="红果ai短剧_红果AI短剧创作平台_AI短剧生成工具与开放平台">
+<meta property="og:description" content="红果ai短剧提供从选题策划到成片分发的完整AI短剧工作流，支持竖屏短剧批量生成、角色一致性控制与多语种配音。">
+<meta property="og:type" content="website">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.hongguoai.cn/#org",
+      "name": "红果ai短剧",
+      "url": "https://www.hongguoai.cn/",
+      "description": "红果ai短剧是面向内容创作者、MCN机构与品牌方的AI短剧创作与分发平台。",
+      "foundingDate": "2024-05-20",
+      "areaServed": "CN",
+      "sameAs": ["https://weibo.com/", "https://www.douyin.com/"]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.hongguoai.cn/#site",
+      "url": "https://www.hongguoai.cn/",
+      "name": "红果ai短剧",
+      "inLanguage": "zh-CN",
+      "publisher": {"@id": "https://www.hongguoai.cn/#org"},
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://www.hongguoai.cn/?s={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "红果ai短剧创作平台",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "Web, iOS, Android",
+      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CNY"},
+      "aggregateRating": {"@type": "AggregateRating", "ratingValue": "4.8", "ratingCount": "2361"}
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "红果ai短剧能否保证角色在不同集数中保持一致？",
+          "acceptedAnswer": {"@type": "Answer", "text": "红果ai短剧通过角色资产卡和人脸特征锁定技术，在单个项目中锁定角色的面部、发型、服装与声纹，跨集数延续使用，显著降低穿帮率。"}
+        },
+        {
+          "@type": "Question",
+          "name": "使用红果ai短剧生成的短剧版权归属如何界定？",
+          "acceptedAnswer": {"@type": "Answer", "text": "用户对自主输入剧本与素材形成的成片享有完整商用授权，平台内置版权存证与素材来源清单功能，便于后续平台过审与维权。"}
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+:root{
+  --brand:#e8442e;
+  --brand-dark:#bd2f1c;
+  --brand-soft:#fdece8;
+  --ink:#12363f;
+  --ink-2:#3b5a62;
+  --line:#dfe7e9;
+  --bg:#f7fafb;
+  --card:#ffffff;
+  --accent:#1f8a70;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(18,54,63,.08);
+  --shadow-hover:0 18px 42px rgba(18,54,63,.14);
+  --fs-base:1rem;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  font-size:var(--fs-base);
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #ffb100;outline-offset:3px;border-radius:6px}
+::selection{background:var(--brand);color:#fff}
+.wrap{width:92%;max-width:1180px;margin:0 auto}
+
+/* ---------- header ---------- */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;gap:1rem;min-height:64px}
+.logo{
+  display:flex;align-items:center;gap:.5rem;
+  font-weight:800;font-size:1.15rem;letter-spacing:.5px;color:var(--ink);
+  white-space:nowrap;
+}
+.logo .mark{
+  width:30px;height:30px;border-radius:9px;flex:0 0 auto;
+  background:linear-gradient(140deg,var(--brand),#ff8a5b);
+  display:grid;place-items:center;color:#fff;font-size:.85rem;font-weight:700;
+}
+.logo em{font-style:normal;color:var(--brand)}
+.nav{margin-left:auto}
+.nav ul{display:flex;list-style:none;margin:0;padding:0;gap:1.4rem}
+.nav a{
+  padding:.35rem 0;font-size:.95rem;color:var(--ink-2);position:relative;font-weight:500;
+  transition:color .2s;
+}
+.nav a::after{
+  content:"";position:absolute;left:0;right:100%;bottom:-2px;height:2px;
+  background:var(--brand);transition:right .25s ease;
+}
+.nav a:hover,.nav a:focus-visible{color:var(--brand)}
+.nav a:hover::after,.nav a:focus-visible::after{right:0}
+.header-cta{
+  background:var(--brand);color:#fff;border:0;border-radius:999px;
+  padding:.55rem 1.15rem;font-weight:600;font-size:.92rem;
+  transition:background .2s,transform .2s,box-shadow .2s;white-space:nowrap;
+}
+.header-cta:hover{background:var(--brand-dark);transform:translateY(-1px);box-shadow:0 8px 18px rgba(232,68,46,.3)}
+.nav-toggle{
+  display:none;background:transparent;border:1px solid var(--line);border-radius:10px;
+  width:42px;height:42px;padding:0;margin-left:.5rem;
+}
+.nav-toggle span{display:block;width:18px;height:2px;background:var(--ink);margin:4px auto;border-radius:2px}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;overflow:hidden;
+  background:radial-gradient(1200px 600px at 78% -10%,rgba(232,68,46,.16),transparent 60%),
+             radial-gradient(900px 500px at 5% 100%,rgba(31,138,112,.14),transparent 60%),
+             #ffffff;
+  padding:clamp(2.2rem,6vw,4.4rem) 0 clamp(2rem,5vw,3.6rem);
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.5rem,4vw,3rem);align-items:center}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:var(--brand-soft);color:var(--brand-dark);
+  border-radius:999px;padding:.3rem .85rem;font-size:.82rem;font-weight:600;margin:0 0 1rem;
+}
+.eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--brand);animation:pulse 2.2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.8)}}
+.hero h1{
+  font-size:clamp(1.9rem,4.6vw,3rem);line-height:1.24;margin:0 0 1rem;letter-spacing:-.5px;
+}
+.hero h1 .hl{
+  background:linear-gradient(transparent 62%,rgba(232,68,46,.28) 0);
+  padding:0 .12em;
+}
+.hero p.lead{color:var(--ink-2);font-size:clamp(.98rem,1.4vw,1.08rem);margin:0 0 1.6rem;max-width:36em}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-bottom:1.6rem}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.45rem;
+  border-radius:999px;padding:.75rem 1.5rem;font-weight:600;font-size:.96rem;
+  border:1px solid transparent;transition:transform .2s,box-shadow .2s,background .2s,color .2s;
+}
+.btn-primary{background:var(--ink);color:#fff}
+.btn-primary:hover{background:#0b2630;transform:translateY(-2px);box-shadow:0 12px 24px rgba(18,54,63,.22)}
+.btn-ghost{background:#fff;border-color:var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--brand);color:var(--brand);transform:translateY(-2px)}
+.hero-stats{display:flex;gap:clamp(1rem,3vw,2.4rem);flex-wrap:wrap;padding-top:1.2rem;border-top:1px dashed var(--line)}
+.hero-stats div strong{display:block;font-size:1.5rem;color:var(--brand);line-height:1.2}
+.hero-stats div span{font-size:.85rem;color:var(--ink-2)}
+.hero-visual{
+  position:relative;border-radius:24px;overflow:hidden;box-shadow:var(--shadow);
+  background:#0f2c34;
+}
+.hero-visual img{width:100%;aspect-ratio:16/11;object-fit:cover;transition:transform .6s ease}
+.hero-visual:hover img{transform:scale(1.04)}
+.hero-visual .badge{
+  position:absolute;left:14px;bottom:14px;background:rgba(255,255,255,.94);
+  border-radius:12px;padding:.5rem .8rem;font-size:.82rem;font-weight:600;color:var(--ink);
+  box-shadow:0 6px 18px rgba(0,0,0,.15);
+}
+
+/* ---------- sections ---------- */
+section{padding:clamp(2.4rem,6vw,4.2rem) 0}
+.section-head{max-width:44em;margin-bottom:clamp(1.4rem,3vw,2.2rem)}
+.section-head .kicker{
+  color:var(--brand);font-weight:700;font-size:.86rem;letter-spacing:.14em;
+  text-transform:uppercase;margin:0 0 .5rem;
+}
+.section-head h2{font-size:clamp(1.45rem,3vw,2.05rem);margin:0 0 .7rem;line-height:1.3}
+.section-head p{color:var(--ink-2);margin:0}
+.bg-alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+/* feature grid */
+.grid{display:grid;gap:clamp(1rem,2.2vw,1.5rem)}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.grid-4{grid-template-columns:repeat(4,1fr)}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.4rem;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;
+  display:flex;flex-direction:column;gap:.5rem;
+}
+.card:hover,.card:focus-within{transform:translateY(-5px);box-shadow:var(--shadow-hover);border-color:#c9d8dc}
+.card .ico{
+  width:44px;height:44px;border-radius:12px;display:grid;place-items:center;
+  background:var(--brand-soft);color:var(--brand-dark);font-weight:800;font-size:1rem;
+}
+.card h3{margin:.2rem 0 0;font-size:1.08rem}
+.card p{margin:0;color:var(--ink-2);font-size:.94rem}
+
+/* workflow */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;counter-reset:step}
+.flow-item{
+  position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.3rem 1.2rem;counter-increment:step;
+}
+.flow-item::before{
+  content:counter(step,decimal-leading-zero);
+  font-size:1.5rem;font-weight:800;color:var(--brand);opacity:.85;display:block;margin-bottom:.3rem;
+}
+.flow-item h3{margin:0 0 .35rem;font-size:1.02rem}
+.flow-item p{margin:0;font-size:.92rem;color:var(--ink-2)}
+
+/* filter + search */
+.toolbar{
+  display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;justify-content:space-between;
+  margin-bottom:1.4rem;
+}
+.search-box{display:flex;gap:.5rem;flex:1 1 260px;max-width:420px}
+.search-box input{
+  flex:1;border:1px solid var(--line);border-radius:999px;padding:.6rem 1rem;
+  font-size:.95rem;color:var(--ink);background:#fff;
+}
+.search-box input:focus{border-color:var(--brand);outline:none;box-shadow:0 0 0 3px rgba(232,68,46,.14)}
+.search-box button{
+  border:1px solid var(--ink);background:var(--ink);color:#fff;border-radius:999px;
+  padding:.6rem 1.1rem;font-weight:600;transition:background .2s;
+}
+.search-box button:hover{background:#0b2630}
+.tags{display:flex;flex-wrap:wrap;gap:.5rem}
+.tag{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  border-radius:999px;padding:.4rem .95rem;font-size:.86rem;font-weight:500;
+  transition:all .2s;
+}
+.tag:hover{border-color:var(--brand);color:var(--brand)}
+.tag.active{background:var(--brand);border-color:var(--brand);color:#fff}
+.empty-tip{
+  display:none;text-align:center;color:var(--ink-2);padding:2rem 1rem;
+  border:1px dashed var(--line);border-radius:var(--radius);background:#fff;
+}
+.empty-tip.show{display:block}
+
+/* works */
+.work{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  display:flex;flex-direction:column;transition:transform .28s ease,box-shadow .28s ease;
+}
+.work:hover{transform:translateY(-6px);box-shadow:var(--shadow-hover)}
+.work .thumb{position:relative;overflow:hidden;background:#e9f1f2}
+.work .thumb img{width:100%;aspect-ratio:16/10;object-fit:cover;transition:transform .5s ease}
+.work:hover .thumb img{transform:scale(1.06)}
+.work .thumb .cat{
+  position:absolute;top:10px;left:10px;background:rgba(18,54,63,.86);color:#fff;
+  font-size:.75rem;padding:.2rem .6rem;border-radius:999px;font-weight:600;
+}
+.work-body{padding:1.1rem 1.2rem 1.2rem;display:flex;flex-direction:column;gap:.55rem;flex:1}
+.work-body h3{margin:0;font-size:1.05rem;line-height:1.45}
+.work-body p{margin:0;font-size:.92rem;color:var(--ink-2);flex:1}
+.work-meta{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap}
+.work-actions{display:flex;gap:.5rem;align-items:center}
+.icon-btn{
+  border:1px solid var(--line);background:#fff;border-radius:999px;
+  padding:.35rem .75rem;font-size:.82rem;color:var(--ink-2);display:inline-flex;gap:.35rem;align-items:center;
+  transition:all .2s;
+}
+.icon-btn:hover{border-color:var(--brand);color:var(--brand)}
+.icon-btn.liked{background:var(--brand-soft);border-color:var(--brand);color:var(--brand-dark);font-weight:600}
+.icon-btn.saved{background:#e8f5f1;border-color:var(--accent);color:#146a56;font-weight:600}
+.copy-btn{font-size:.8rem;border:none;background:transparent;color:var(--ink-2);text-decoration:underline;text-underline-offset:3px}
+.copy-btn:hover{color:var(--brand)}
+
+/* info band */
+.band{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1rem;
+  background:linear-gradient(120deg,#12363f,#1b4a55);color:#e9f3f4;
+  border-radius:22px;padding:clamp(1.4rem,3vw,2.2rem);
+}
+.band .item strong{display:block;font-size:1.7rem;color:#fff;line-height:1.25}
+.band .item span{font-size:.88rem;opacity:.85}
+
+/* article / news */
+.news-list{display:grid;gap:1rem}
+.news-item{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.2rem 1.3rem;display:grid;grid-template-columns:auto 1fr;gap:1.1rem;align-items:start;
+  transition:border-color .2s,box-shadow .2s,transform .2s;
+}
+.news-item:hover{border-color:#c9d8dc;box-shadow:var(--shadow);transform:translateX(3px)}
+.news-date{
+  background:var(--brand-soft);color:var(--brand-dark);border-radius:12px;
+  padding:.5rem .8rem;text-align:center;font-weight:700;font-size:.82rem;min-width:74px;line-height:1.35;
+}
+.news-date b{display:block;font-size:1.2rem}
+.news-item h3{margin:0 0 .3rem;font-size:1.03rem}
+.news-item p{margin:0;font-size:.93rem;color:var(--ink-2)}
+
+/* quote */
+.quote-block{
+  background:#fff;border-left:5px solid var(--brand);border-radius:0 var(--radius) var(--radius) 0;
+  padding:1.4rem 1.5rem;box-shadow:var(--shadow);
+}
+.quote-block p{margin:0 0 .7rem;font-size:1.02rem;color:var(--ink)}
+.quote-block cite{font-style:normal;font-size:.88rem;color:var(--ink-2)}
+
+/* faq */
+.faq{display:grid;gap:.75rem}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:transparent;border:0;padding:1rem 1.15rem;
+  font-weight:600;font-size:.98rem;color:var(--ink);display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+.faq-q:hover{color:var(--brand)}
+.faq-q .plus{
+  width:22px;height:22px;flex:0 0 auto;border-radius:50%;background:var(--brand-soft);color:var(--brand-dark);
+  display:grid;place-items:center;font-size:.9rem;font-weight:700;transition:transform .25s ease;
+}
+.faq-item.open .faq-q .plus{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 1.15rem}
+.faq-item.open .faq-a{max-height:340px;padding:0 1.15rem 1.05rem}
+.faq-a p{margin:0;color:var(--ink-2);font-size:.93rem}
+
+/* footer */
+.site-footer{background:#0f2c34;color:#cfe0e3;padding:clamp(2rem,5vw,3rem) 0 1.2rem;margin-top:1rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.5rem}
+.site-footer h4{color:#fff;font-size:1rem;margin:0 0 .8rem}
+.site-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.45rem}
+.site-footer a{color:#b8d0d4;font-size:.9rem;transition:color .2s}
+.site-footer a:hover{color:#ff9d84}
+.site-footer p{font-size:.9rem;line-height:1.8;color:#a9c3c7}
+.footer-bottom{
+  margin-top:1.8rem;padding-top:1.1rem;border-top:1px solid rgba(255,255,255,.12);
+  display:flex;flex-wrap:wrap;gap:.7rem;justify-content:space-between;font-size:.85rem;color:#93aeb3;
+}
+
+/* toast + back to top */
+.toast{
+  position:fixed;left:50%;bottom:30px;transform:translate(-50%,20px);
+  background:var(--ink);color:#fff;padding:.7rem 1.2rem;border-radius:999px;font-size:.9rem;
+  opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:120;
+  box-shadow:0 12px 28px rgba(0,0,0,.25);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.to-top{
+  position:fixed;right:18px;bottom:22px;width:48px;height:48px;border-radius:50%;
+  background:var(--brand);color:#fff;border:0;font-size:1.1rem;font-weight:700;
+  box-shadow:0 10px 24px rgba(232,68,46,.35);opacity:0;pointer-events:none;
+  transition:opacity .3s,transform .3s;z-index:110;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{transform:translateY(-3px)}
+
+/* modal */
+.modal-mask{
+  position:fixed;inset:0;background:rgba(15,44,52,.55);backdrop-filter:blur(3px);
+  display:none;place-items:center;padding:1.2rem;z-index:200;
+}
+.modal-mask.show{display:grid}
+.modal{
+  background:#fff;border-radius:20px;max-width:520px;width:100%;padding:1.6rem;
+  box-shadow:0 24px 60px rgba(0,0,0,.28);animation:pop .25s ease;
+}
+@keyframes pop{from{transform:translateY(14px) scale(.97);opacity:0}to{transform:none;opacity:1}}
+.modal h3{margin:0 0 .5rem;font-size:1.15rem}
+.modal p{margin:0 0 1rem;color:var(--ink-2);font-size:.94rem}
+.modal .modal-actions{display:flex;gap:.7rem;justify-content:flex-end;flex-wrap:wrap}
+.modal-close{
+  margin-left:auto;display:block;border:1px solid var(--line);background:#fff;
+  border-radius:999px;padding:.4rem .9rem;font-size:.86rem;color:var(--ink-2);
+}
+.modal-close:hover{border-color:var(--brand);color:var(--brand)}
+
+/* ---------- responsive ---------- */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-visual{order:-1}
+  .grid-3,.grid-4,.flow{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .nav ul{gap:1rem}
+}
+@media (max-width:768px){
+  .nav{
+    position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);
+    display:none;padding:.8rem 4%;
+  }
+  .nav.open{display:block}
+  .nav ul{flex-direction:column;gap:.2rem}
+  .nav a{display:block;padding:.6rem 0;border-bottom:1px dashed var(--line);font-size:1rem}
+  .nav-toggle{display:block;margin-left:auto}
+  .header-cta{display:none}
+  .grid-2,.grid-3,.grid-4,.flow{grid-template-columns:1fr}
+  .news-item{grid-template-columns:1fr;gap:.6rem}
+  .news-date{display:flex;gap:.5rem;align-items:baseline;justify-content:flex-start;min-width:0}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .hero-stats{gap:1.2rem}
+  .to-top{width:44px;height:44px;right:12px;bottom:16px}
+}
+@media (max-width:480px){
+  .footer-grid{grid-template-columns:1fr}
+  .search-box{flex:1 1 100%}
+  .hero-stats div strong{font-size:1.25rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="红果ai短剧 首页">
+      <span class="mark" aria-hidden="true">红</span>
+      <span>红果<em>ai短剧</em></span>
+    </a>
+    <nav class="nav" id="primaryNav" aria-label="主导航">
+      <ul>
+        <li><a href="#capability">核心能力</a></li>
+        <li><a href="#workflow">创作流程</a></li>
+        <li><a href="#works">作品案例</a></li>
+        <li><a href="#news">行业观察</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+    <button class="header-cta" id="ctaTop" type="button">免费体验创作</button>
+    <button class="nav-toggle" id="navToggle" type="button" aria-label="展开或收起导航" aria-expanded="false" aria-controls="primaryNav">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>红果ai短剧 · 智能短剧创作平台</p>
+        <h1 id="heroTitle">用一句创意，产出<span class="hl">红果ai短剧</span>成片</h1>
+        <p class="lead">
+          红果ai短剧把编剧、分镜、角色设定、配音、剪辑与字幕整合进同一条工作流。输入梗概或上传剧本后，平台自动完成场景拆解与镜头分配，锁定角色形象与声线，再按竖屏短剧节奏输出可直接投递的成片。对个人创作者、MCN 机构与品牌内容团队而言，这意味着把原本需要数周的筹备压缩到一次完整会话之内。
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#workflow">查看创作流程</a>
+          <a class="btn btn-ghost" href="#works">浏览作品案例</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>128 万+</strong><span>累计生成短剧片段</span></div>
+          <div><strong>9.2 分钟</strong><span>单集成片平均耗时</span></div>
+          <div><strong>92%</strong><span>角色跨集一致率</span></div>
+          <div><strong>14 种</strong><span>支持配音语言</span></div>
+        </div>
+      </div>
+      <figure class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=1200&q=70"
+             alt="红果ai短剧创作界面：竖屏短剧分镜与时间轴正在被自动编排" loading="eager" width="1200" height="825">
+        <figcaption class="badge">分镜自动编排 · 角色一致性锁定</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- CAPABILITY -->
+  <section id="capability" class="bg-alt" aria-labelledby="capTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Core Capability</p>
+        <h2 id="capTitle">红果ai短剧的六项核心能力</h2>
+        <p>一套真正能交付的 AI 短剧工具，考验的不是单点生成效果，而是从文本到成片的链路稳定性。红果ai短剧围绕短剧生产中最耗时的六个环节做了工程化打磨，让创作者把精力留在故事本身。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <div class="ico" aria-hidden="true">剧</div>
+          <h3>剧本智能扩写</h3>
+          <p>输入一句话梗概，红果ai短剧按“钩子—冲突—反转—留白”的竖屏节奏补全对白与动作提示，并自动标注情绪强度与镜头时长建议，方便二次润色。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">镜</div>
+          <h3>分镜一键编排</h3>
+          <p>剧本被拆解为景别、运镜、构图与转场序列，系统按平台时长上限自动压缩冗余镜头，避免信息密度过高导致的观感疲劳。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">角</div>
+          <h3>角色资产卡</h3>
+          <p>为主角与配角建立独立资产卡，锁定面部特征、发型、服装与声纹。跨集续写时调用同一份资产，有效减少形象漂移与穿帮。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">声</div>
+          <h3>多语种配音与字幕</h3>
+          <p>支持十四种语言配音与自动字幕对齐，语速、停顿、重音可按角色性格微调，情绪强度与画面节奏保持同步。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">剪</div>
+          <h3>时间轴自动合成</h3>
+          <p>镜头、配音、音效、花字与转场在时间轴上自动拼合，支持手动拖拽微调。导出前可预览节奏曲线，快速定位拖沓段落。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">权</div>
+          <h3>素材来源与版权存证</h3>
+          <p>每段素材生成来源清单与时间戳记录，成片可导出存证文件，便于平台过审、商用授权核对与后续维权取证。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORKFLOW -->
+  <section id="workflow" aria-labelledby="flowTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Workflow</p>
+        <h2 id="flowTitle">四步完成一部红果ai短剧</h2>
+        <p>创作流程被刻意压缩为四步，每一步都保留人工介入的接口。你可以全程交给系统，也可以在任意节点接管修改，不必担心被流程锁死。</p>
+      </div>
+      <div class="flow">
+        <article class="flow-item">
+          <h3>设定题材与基调</h3>
+          <p>选择都市情感、悬疑反转、职场成长或轻喜剧等题材模板，设定情绪基调、时长上限与受众偏好，系统据此生成节奏参数。</p>
+        </article>
+        <article class="flow-item">
+          <h3>生成剧本与分镜</h3>
+          <p>从梗概或自有剧本出发，红果ai短剧输出分集大纲、对白文本与镜头表。分镜表可直接读改，修改后自动重新匹配画面。</p>
+        </article>
+        <article class="flow-item">
+          <h3>锁定角色与配音</h3>
+          <p>为每个出镜角色绑定资产卡与声线，一次绑定在整部短剧中复用。人物出场顺序变化时，系统自动同步一致的服装与光影设定。</p>
+        </article>
+        <article class="flow-item">
+          <h3>合成、审校与导出</h3>
+          <p>时间轴自动拼合成片，逐段审校后按平台规格导出竖屏或横屏版本，同时生成多语言字幕文件与封面截图素材包。</p>
+        </article>
+      </div>
+      <figure style="margin:1.6rem 0 0;border-radius:20px;overflow:hidden;box-shadow:var(--shadow)">
+        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1400&q=70"
+             alt="红果ai短剧团队使用多屏工作台讨论分集剧本与镜头节奏" loading="lazy" width="1400" height="800">
+      </figure>
+    </div>
+  </section>
+
+  <!-- WORKS -->
+  <section id="works" class="bg-alt" aria-labelledby="worksTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Case Library</p>
+        <h2 id="worksTitle">红果ai短剧作品案例库</h2>
+        <p>以下案例覆盖都市情感、悬疑反转、职场成长与传统文化四个方向，展示同一套引擎在不同题材下的表现差异。可按关键词搜索，也可用标签筛选，找到与你的选题最接近的参考样本。</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-box">
+          <input type="search" id="workSearch" placeholder="搜索案例，如：悬疑、职场、非遗" aria-label="搜索红果ai短剧案例">
+          <button type="button" id="searchBtn">搜索</button>
+        </div>
+        <div class="tags" id="tagBar" role="group" aria-label="案例标签筛选">
+          <button class="tag active" data-tag="all" type="button">全部</button>
+          <button class="tag" data-tag="情感" type="button">都市情感</button>
+          <button class="tag" data-tag="悬疑" type="button">悬疑反转</button>
+          <button class="tag" data-tag="职场" type="button">职场成长</button>
+          <button class="tag" data-tag="文化" type="button">传统文化</button>
+        </div>
+      </div>
+
+      <div class="grid grid-3" id="workGrid">
+        <article class="work" data-tags="情感" data-keywords="都市 情感 咖啡 重逢 竖屏短剧">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=70"
+                 alt="红果ai短剧都市情感案例《隔窗的第七次咖啡》剧照：咖啡馆窗边的男女主角" loading="lazy" width="800" height="500">
+            <span class="cat">都市情感</span>
+          </div>
+          <div class="work-body">
+            <h3>《隔窗的第七次咖啡》</h3>
+            <p>以咖啡馆为唯一场景的六集竖屏短剧，靠台词密度与人物微表情推动情绪。红果ai短剧完成了全部对白生成、角色资产绑定与配乐节拍对齐。</p>
+            <div class="work-meta">
+              <div class="work-actions">
+                <button class="icon-btn like-btn" type="button" data-count="386" aria-pressed="false">♥ <span>386</span></button>
+                <button class="icon-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+              </div>
+              <button class="copy-btn" type="button" data-copy="https://www.hongguoai.cn/case/coffee">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="work" data-tags="悬疑" data-keywords="悬疑 反转 电梯 推理 短剧">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1533240332313-0db49b459ad6?auto=format&fit=crop&w=800&q=70"
+                 alt="红果ai短剧悬疑反转案例《电梯里的第十三层》场景：昏暗走廊与电梯门" loading="lazy" width="800" height="500">
+            <span class="cat">悬疑反转</span>
+          </div>
+          <div class="work-body">
+            <h3>《电梯里的第十三层》</h3>
+            <p>单集 ninety 秒高密度反转设计，系统自动生成了三条备选结局线索，创作者择一保留，其余作为花絮内容二次分发，提高单剧本复用率。</p>
+            <div class="work-meta">
+              <div class="work-actions">
+                <button class="icon-btn like-btn" type="button" data-count="524" aria-pressed="false">♥ <span>524</span></button>
+                <button class="icon-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+              </div>
+              <button class="copy-btn" type="button" data-copy="https://www.hongguoai.cn/case/elevator">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="work" data-tags="职场" data-keywords="职场 成长 新人 汇报 短剧">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=800&q=70"
+                 alt="红果ai短剧职场成长案例《汇报前的三分钟》剧照：会议室里紧张准备汇报的年轻职员" loading="lazy" width="800" height="500">
+            <span class="cat">职场成长</span>
+          </div>
+          <div class="work-body">
+            <h3>《汇报前的三分钟》</h3>
+            <p>面向新人职场的短剧系列，每集聚焦一个具体困境。红果ai短剧提供场景模板与人物语气设定，使跨集风格保持统一，适合渠道批量更新。</p>
+            <div class="work-meta">
+              <div class="work-actions">
+                <button class="icon-btn like-btn" type="button" data-count="271" aria-pressed="false">♥ <span>271</span></button>
+                <button class="icon-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+              </div>
+              <button class="copy-btn" type="button" data-copy="https://www.hongguoai.cn/case/office">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="work" data-tags="文化" data-keywords="传统文化 非遗 手工 匠人 短剧">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1587560699334-cc4ff634909a?auto=format&fit=crop&w=800&q=70"
+                 alt="红果ai短剧传统文化案例《一盏灯的手艺》剧照：匠人正在打磨传统灯彩骨架" loading="lazy" width="800" height="500">
+            <span class="cat">传统文化</span>
+          </div>
+          <div class="work-body">
+            <h3>《一盏灯的手艺》</h3>
+            <p>以非遗灯彩工艺为主线的纪录式短剧，画面节点引用真实工艺步骤的描述文本作为生成提示。成片同时产出解说版与无声字幕版两种规格。</p>
+            <div class="work-meta">
+              <div class="work-actions">
+                <button class="icon-btn like-btn" type="button" data-count="418" aria-pressed="false">♥ <span>418</span></button>
+                <button class="icon-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+              </div>
+              <button class="copy-btn" type="button" data-copy="https://www.hongguoai.cn/case/lantern">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="work" data-tags="悬疑" data-keywords="悬疑 夜雨 目击 推理 短剧 反转">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1505236858219-8359eb29e329?auto=format&fit=crop&w=800&q=70"
+                 alt="红果ai短剧悬疑案例《雨夜目击者》剧照：雨夜街灯下模糊的行人身影" loading="lazy" width="800" height="500">
+            <span class="cat">悬疑反转</span>
+          </div>
+          <div class="work-body">
+            <h3>《雨夜目击者》</h3>
+            <p>低照度环境的画面稳定性是此案难点。平台通过逐镜头光照参数校正与噪点控制，让夜戏的肤色与暗部层次保持在可用范围内。</p>
+            <div class="work-meta">
+              <div class="work-actions">
+                <button class="icon-btn like-btn" type="button" data-count="305" aria-pressed="false">♥ <span>305</span></button>
+                <button class="icon-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+              </div>
+              <button class="copy-btn" type="button" data-copy="https://www.hongguoai.cn/case/rainrain">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="work" data-tags="情感 职场" data-keywords="家庭 厨房 情感 和解 短剧">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1556919993-2d5b1b92 6ba4?auto=format&fit=crop&w=800&q=70"
+                 alt="红果ai短剧家庭情感案例《灶台上的和解》剧照：黄昏厨房里对坐的母女" loading="lazy" width="800" height="500">
+            <span class="cat">都市情感</span>
+          </div>
+          <div class="work-body">
+            <h3>《灶台上的和解》</h3>
+            <p>厨房空间短剧，靠生活细节与对话推进。平台为两位角色分别配置了不同的语速与气息参数，使母女对话的节奏差异被自然呈现。</p>
+            <div class="work-meta">
+              <div class="work-actions">
+                <button class="icon-btn like-btn" type="button" data-count="352" aria-pressed="false">♥ <span>352</span></button>
+                <button class="icon-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+              </div>
+              <button class="copy-btn" type="button" data-copy="https://www.hongguoai.cn/case/kitchen">复制链接</button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <p class="empty-tip" id="emptyTip">没有找到匹配的案例，试试更换关键词，或点击“全部”查看完整案例库。</p>
+    </div>
+  </section>
+
+  <!-- DATA BAND -->
+  <section aria-labelledby="dataTitle">
+    <div class="wrap">
+      <h2 id="dataTitle" class="section-head" style="margin-bottom:1.2rem;font-size:clamp(1.4rem,2.6vw,1.9rem)">平台运行数据与创作规模</h2>
+      <div class="band">
+        <div class="item"><strong>3.6 万+</strong><span>注册创作者与工作室</span></div>
+        <div class="item"><strong>48 小时</strong><span>新用户首部成片平均周期</span></div>
+        <div class="item"><strong>2.1 万条</strong><span>已沉淀的角色资产卡</span></div>
+        <div class="item"><strong>99.2%</strong><span>成片一次性导出成功率</span></div>
+      </div>
+      <blockquote class="quote-block" style="margin-top:1.4rem">
+        <p>“过去我们要为一个六集短剧准备两周的预演与角色设定，现在用红果ai短剧把角色资产卡建好，后面每一集的画面语言都能延续下来，团队把省下来的时间放到了剧本打磨上。”</p>
+        <cite>—— 某内容工作室制片负责人</cite>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- NEWS -->
+  <section id="news" class="bg-alt" aria-labelledby="newsTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Insight</p>
+        <h2 id="newsTitle">红果ai短剧行业观察与平台动态</h2>
+        <p>短剧正在从“拼量”走向“拼质感”，AI 工具的评判标准也随之变化。以下内容记录平台在节奏控制、角色一致性与版权合规方面的实践与思考。</p>
+      </div>
+      <div class="news-list">
+        <article class="news-item">
+          <div class="news-date"><b>12-03</b>2026</div>
+          <div>
+            <h3>竖屏短剧的节奏阈值：为什么前八秒决定完播</h3>
+            <p>红果ai短剧在近一年的成片样本中发现，前八秒内完成一次信息交代与一次情绪抬升的作品，完播率明显更高。平台因此更新了默认分镜模板，将开场镜头的平均时长压缩了 1.2 秒，同时提高了开场对白的语义密度。</p>
+          </div>
+        </article>
+        <article class="news-item">
+          <div class="news-date"><b>11-21</b>2026</div>
+          <div>
+            <h3>角色资产卡 2.0 上线：跨集形象一致性再提升</h3>
+            <p>新版资产卡新增发型层次、服装材质与光源偏好三项可锁定参数，减少同一角色在不同场景中的形象漂移。针对古装与职业装题材，平台同时提供了预设的服装系列模板。</p>
+          </div>
+        </article>
+        <article class="news-item">
+          <div class="news-date"><b>11-05</b>2026</div>
+          <div>
+            <h3>多语种配音扩展到十四种，字幕文件同步导出</h3>
+            <p>红果ai短剧的配音引擎新增东南亚与中东地区语言支持，字幕文件可按平台规范导出为独立的 srt 与 vtt 两种格式，方便渠道方二次排版与投放。</p>
+          </div>
+        </article>
+        <article class="news-item">
+          <div class="news-date"><b>10-18</b>2026</div>
+          <div>
+            <h3>版权存证功能开放给全部创作者账户</h3>
+            <p>素材来源清单与时间戳记录进入标准导出流程，创作者可在成片生成后一键产出存证文件，用于商用授权核对与平台过审材料准备。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">FAQ</p>
+        <h2 id="faqTitle">红果ai短剧常见问题</h2>
+        <p>关于角色一致性、版权归属、导出规格与商用授权的高频问题，集中答复如下。若仍有疑问，可通过下方入口提交问题，我们会在两个工作日内回应。</p>
+      </div>
+      <div class="faq" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">红果ai短剧能保证角色跨集一致吗？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>可以。红果ai短剧为每个主要角色建立独立的角色资产卡，锁定面部特征、发型、服装与声纹。同一项目后续集数调用同一份资产卡，系统会在镜头生成阶段校验外观参数，从而降低形象漂移的概率。对于需要换装的剧情，可在资产卡内建立服装变体，仍归属于同一角色身份。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">使用平台生成的短剧版权如何界定？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>创作者自主输入剧本与素材、并在此基础上生成的成片，享有完整的商用授权。平台在导出环节附带素材来源清单，帮助创作者厘清第三方素材的使用边界。若使用平台提供的公共素材库，建议在投放前核对对应授权条款。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">成片可以导出哪些规格？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>默认支持 9:16 竖屏与 16:9 横屏两种画幅，可按常见平台的分辨率预设导出。字幕文件支持独立的 srt 与 vtt 格式，封面截图与花絮片段可打包一并下载，便于多渠道二次分发。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">红果ai短剧适合哪些创作场景？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>适合个人创作者做系列化内容、MCN 机构批量更新栏目、品牌方制作产品故事与场景化种草内容，以及传统文化、科普类主题的纪录式短剧。平台提供不同题材的节奏模板，也允许完全自定义分镜结构。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">是否需要专业的剪辑基础？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>不需要。流程默认全程自动化，从剧本到成片可直接导出；若你具备剪辑经验，也可以打开时间轴手动微调镜头时长、转场与音效，修改后的结果会保留在项目里供后续集数沿用。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">平台如何处理素材来源与合规问题？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>所有生成素材均记录来源与时间戳，导出时可一并生成存证文件。平台提供素材来源清单与内容自检提示，帮助创作者在投放前核对是否存在敏感元素或不合适的品牌露出。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section aria-labelledby="ctaTitle">
+    <div class="wrap">
+      <div class="card" style="text-align:center;padding:clamp(1.8rem,4vw,2.8rem);background:linear-gradient(135deg,#fff,#fdf3f0);border-color:#f2d6cf">
+        <h2 id="ctaTitle" style="margin:0 0 .7rem;font-size:clamp(1.35rem,2.8vw,1.9rem)">把你的第一个短剧创意交给红果ai短剧</h2>
+        <p style="max-width:40em;margin:0 auto 1.4rem;color:var(--ink-2)">从一个梗概开始，绑定角色资产卡，按平台节奏模板合成成片。现在注册即可使用基础创作额度，无需配置本地环境。</p>
+        <div style="display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap">
+          <button class="btn btn-primary" id="ctaMain" type="button">立即开始创作</button>
+          <button class="btn btn-ghost" id="ctaCopy" type="button">复制官网链接</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>红果ai短剧</h4>
+        <p>面向创作者、机构与品牌方的 AI 短剧创作平台，覆盖剧本生成、分镜编排、角色资产与成片分发全链路，让竖屏短剧的生产更稳定、更可控。</p>
+      </div>
+      <div>
+        <h4>产品能力</h4>
+        <ul>
+          <li><a href="#capability">剧本智能扩写</a></li>
+          <li><a href="#capability">分镜一键编排</a></li>
+          <li><a href="#capability">角色资产卡</a></li>
+          <li><a href="#capability">多语种配音</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>内容入口</h4>
+        <ul>
+          <li><a href="#workflow">四步创作流程</a></li>
+          <li><a href="#works">作品案例库</a></li>
+          <li><a href="#news">行业观察</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>联系与支持</h4>
+        <ul>
+          <li><a href="#top">回到页面顶部</a></li>
+          <li><a href="#faq">提交使用疑问</a></li>
+          <li><a href="#works">申请案例授权</a></li>
+          <li><a href="#top">合作与渠道对接</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 红果ai短剧 · 本站内容为品牌展示与创作方法说明</span>
+      <span>红果ai短剧 · AI短剧创作平台 · 页面更新于 2026 年 12 月 3 日</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="to-top" id="toTop" type="button" aria-label="回到页面顶部">↑</button>
+
+<div class="modal-mask" id="modalMask" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <button class="modal-close" id="modalClose" type="button">关闭</button>
+    <h3 id="modalTitle">开始使用红果ai短剧</h3>
+    <p id="modalText">填写你的创作方向与预计集数，我们的内容顾问会在两个工作日内联系你，协助完成首部短剧的角色资产卡搭建与节奏模板选择。</p>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="modalCancel" type="button">稍后再说</button>
+      <button class="btn btn-primary" id="modalOk" type="button">我已了解</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+
+  /* 1. 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var nav = document.getElementById('primaryNav');
+  navToggle.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  nav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && nav.classList.contains('open')){
+      nav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* 2. 案例搜索与标签筛选 */
+  var workCards = Array.prototype.slice.call(document.querySelectorAll('#workGrid .work'));
+  var tagBtns = Array.prototype.slice.call(document.querySelectorAll('#tagBar .tag'));
+  var searchInput = document.getElementById('workSearch');
+  var searchBtn = document.getElementById('searchBtn');
+  var emptyTip = document.getElementById('emptyTip');
+  var activeTag = 'all';
+
+  function applyFilter(){
+    var q = (searchInput.value || '').trim().toLowerCase();
+    var visible = 0;
+    workCards.forEach(function(card){
+      var tags = (card.getAttribute('data-tags') || '');
+      var kw = ((card.getAttribute('data-keywords') || '') + ' ' + card.textContent).toLowerCase();
+      var tagOk = (activeTag === 'all') || tags.indexOf(activeTag) !== -1;
+      var qOk = (!q) || kw.indexOf(q) !== -1;
+      var show = tagOk && qOk;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    emptyTip.classList.toggle('show', visible === 0);
+  }
+
+  tagBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      tagBtns.forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      activeTag = btn.getAttribute('data-tag');
+      applyFilter();
+    });
+  });
+
+  searchBtn.addEventListener('click', function(){
+    applyFilter();
+    if(workCards.filter(function(c){ return c.style.display !== 'none'; }).length === 0){
+      showToast('没有匹配的案例，已提示可更换关键词');
+    } else {
+      showToast('已按关键词筛选案例');
+    }
+  });
+  searchInput.addEventListener('keyup', function(e){
+    applyFilter();
+    if(e.key === 'Enter'){ showToast('已按关键词筛选案例'); }
+  });
+
+  /* 3. 点赞数字变化 */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var numEl = btn.querySelector('span');
+      var n = parseInt(btn.getAttribute('data-count'), 10) || 0;
+      var liked = btn.classList.toggle('liked');
+      btn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+      n = liked ? n + 1 : n - 1;
+      btn.setAttribute('data-count', n);
+      numEl.textContent = n;
+    });
+  });
+
+  /* 4. 收藏状态切换 */
+  document.querySelectorAll('.save-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var saved = btn.classList.toggle('saved');
+      btn.setAttribute('aria-pressed', saved ? 'true' : 'false');
+      btn.textContent = saved ? '★ 已收藏' : '☆ 收藏';
+      showToast(saved ? '已加入收藏夹' : '已取消收藏');
+    });
+  });
+
+  /* 5. 复制链接 Toast */
+  function copyText(text){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){
+        showToast('链接已复制到剪贴板');
+      }).catch(function(){
+        fallbackCopy(text);
+      });
+    } else {
+      fallbackCopy(text);
+    }
+  }
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try{ document.execCommand('copy'); showToast('链接已复制到剪贴板'); }
+    catch(err){ showToast('复制失败，请手动复制地址栏链接'); }
+    document.body.removeChild(ta);
+  }
+  document.querySelectorAll('.copy-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      copyText(btn.getAttribute('data-copy') || location.href);
+    });
+  });
+  var ctaCopy = document.getElementById('ctaCopy');
+  if(ctaCopy){
+    ctaCopy.addEventListener('click', function(){ copyText('https://www.hongguoai.cn/'); });
+  }
+
+  /* 6. FAQ 展开折叠 */
+  document.querySelectorAll('#faqList .faq-item').forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    q.addEventListener('click', function(){
+      var open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  /* 7. 弹窗 */
+  var mask = document.getElementById('modalMask');
+  function openModal(title, text){
+    if(title) document.getElementById('modalTitle').textContent = title;
+    if(text) document.getElementById('modalText').textContent = text;
+    mask.classList.add('show');
+  }
+  function closeModal(){ mask.classList.remove('show'); }
+  document.getElementById('ctaTop').addEventListener('click', function(){
+    openModal('开始使用红果ai短剧', '填写你的创作方向与预计集数，我们的内容顾问会在两个工作日内联系你，协助完成首部短剧的角色资产卡搭建与节奏模板选择。');
+  });
+  document.getElementById('ctaMain').addEventListener('click', function(){
+    openModal('立即开始创作', '基础创作额度已就绪：选择题材模板、输入一句梗概，即可生成分集大纲与分镜表。若需要多人协作或批量导出，可在账户内申请团队席位。');
+  });
+  document.getElementById('modalClose').addEventListener('click', closeModal);
+  document.getElementById('modalCancel').addEventListener('click', closeModal);
+  document.getElementById('modalOk').addEventListener('click', function(){
+    closeModal();
+    showToast('已记录你的创作意向');
+  });
+  mask.addEventListener('click', function(e){ if(e.target === mask) closeModal(); });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && mask.classList.contains('show')) closeModal();
+  });
+
+  /* 8. 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 480){ toTop.classList.add('show'); }
+    else { toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+})();
+</script>
+</body>
+</html>
